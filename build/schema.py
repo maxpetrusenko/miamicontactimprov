@@ -118,7 +118,7 @@ def organisation(lang="en"):
         "name": ORG_NAME,
         "alternateName": ["Miami CI", "miamicontactimprov.com"],
         "url": SITE + "/",
-        "sameAs": ["https://www.instagram.com/miamicontactimprov/"],
+        "sameAs": ["https://www.instagram.com/miamicontactimprov/", "https://www.google.com/maps?cid=9140096532181038487"],
         "description": _sentence(lang),
         "disambiguatingDescription": disambiguating_description(lang),
         "foundingDate": "2026-09-13",

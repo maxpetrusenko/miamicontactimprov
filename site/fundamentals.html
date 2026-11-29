@@ -9,7 +9,7 @@
 <link rel="alternate" hreflang="en" href="https://miamicontactimprov.com/fundamentals">
 <link rel="alternate" hreflang="es" href="https://miamicontactimprov.com/es/fundamentos">
 <link rel="alternate" hreflang="x-default" href="https://miamicontactimprov.com/fundamentals">
-<meta name="seo-variants" content="h005=s;h021=s;h003=v;h013=c;h014=v;h015=c;h022=v">
+<meta name="seo-variants" content="h005=s;h021=s;h003=v;h013=c;h014=v;h015=c;h022=v;h001=c">
 <meta name="theme-color" content="#F3EDE1">
 <meta name="color-scheme" content="light">
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
@@ -38,7 +38,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Poppins:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="/assets/site.css?v=e39bd2f0">
+<link rel="stylesheet" href="/assets/site.css?v=0196aa25">
 <link rel="alternate" type="text/plain" href="https://miamicontactimprov.com/llms.txt" title="llms.txt">
 <script type="application/ld+json">
 {
@@ -54,7 +54,8 @@
       ],
       "url": "https://miamicontactimprov.com/",
       "sameAs": [
-        "https://www.instagram.com/miamicontactimprov/"
+        "https://www.instagram.com/miamicontactimprov/",
+        "https://www.google.com/maps?cid=9140096532181038487"
       ],
       "description": "Miami Contact Improv is an independent, non-commercial community resource mapping Contact Improvisation practice across Miami-Dade and Broward County, Florida.",
       "disambiguatingDescription": "Miami Contact Improv is an independent, non-commercial community resource mapping Contact Improvisation practice across Miami-Dade and Broward County, Florida. It is not a studio or membership body: it runs one weekly community jam on Fridays in Miami and one eight-week class series for beginners at the same studio, both listed on the same terms as every other session; it takes no bookings, charges no listing fee, and it is not miamiimprov.com, the comedy theatre that dominates search for the bare word 'improv'.",
@@ -185,7 +186,7 @@
           "name": "How much does a class cost?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "$20 online, booked in advance through the button on this page. Promotion codes apply, and new codes go out monthly to subscribers. Online sales close two hours before each class; after that it is $30 to $50 pay-what-you-can at the door."
+            "text": "$20 online ($30 after 3pm on Friday), booked in advance through the button on this page. Promotion codes apply, and new codes go out monthly to subscribers. Online sales close two hours before each class; after that it is $30 to $50 pay-what-you-can at the door."
           }
         },
         {
@@ -296,6 +297,56 @@
 <a class="skip-link" href="#main">Skip to content</a>
 <div id="grain" aria-hidden="true"></div>
 <div class="page">
+<div class="bf-bar" id="mci-bf-bar" hidden><span>Black Friday, Nov 27 to Dec 1: join as a member and bring a friend free, once a month for three months. <a href="/membership?utm_source=site&utm_medium=bf-bar&utm_campaign=bf-2026" data-bf="bar">See memberships</a></span></div>
+<script>
+(function () {
+  if (window.mciBf) return;
+  var START = Date.parse('2026-11-27T00:00:00-05:00'), END = Date.parse('2026-12-01T23:59:59.999-05:00');
+  var FIELDS = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term'];
+  var utm = {};
+  try {
+    var q = new URLSearchParams(window.location.search);
+    var saved = {};
+    try { saved = JSON.parse(sessionStorage.getItem('mci_utm') || '{}') || {}; } catch (e) {}
+    var fresh = false;
+    FIELDS.forEach(function (f) { var v = q.get(f); if (v) { saved[f] = String(v).slice(0, 80); fresh = true; } });
+    utm = saved;
+    if (fresh) { try { sessionStorage.setItem('mci_utm', JSON.stringify(saved)); } catch (e) {} }
+  } catch (e) {}
+  var seen = false;
+  window.mciBf = {
+    start: START, end: END,
+    active: function (now) { now = now || Date.now(); return now >= START && now <= END; },
+    utm: function () { var o = {}; for (var k in utm) o[k] = utm[k]; return o; },
+    capture: function (name, props) {
+      try {
+        if (!window.posthog) return;
+        var p = props || {};
+        for (var k in utm) if (!(k in p)) p[k] = utm[k];
+        posthog.capture(name, p);
+      } catch (e) {}
+    },
+    // bf_view: once per page load, by whichever BF surface rendered first.
+    viewOnce: function (surface) {
+      if (seen) return;
+      seen = true;
+      window.mciBf.capture('bf_view', { surface: surface, offer_active: window.mciBf.active() });
+    }
+  };
+})();
+</script>
+<script>
+(function () {
+  var bar = document.getElementById('mci-bf-bar');
+  if (!bar || !window.mciBf || !window.mciBf.active()) return;
+  bar.hidden = false;
+  window.mciBf.viewOnce('bar');
+  bar.addEventListener('click', function (e) {
+    var a = e.target.closest ? e.target.closest('[data-bf]') : null;
+    if (a) window.mciBf.capture('bf_click', { surface: a.getAttribute('data-bf') });
+  });
+})();
+</script>
 <div class="gn-bar" id="mci-guide-bar"><a class="gn-tag" href="/guide/" data-gn="guide">Free</a><span><span class="gn-long"><a class="gn-title" href="/guide/" data-gn="guide">Contact Improvisation, a Beginner&rsquo;s Guide.</a> </span><span class="gn-short">Free beginner&rsquo;s guide. </span><a class="gn-pdf" href="/guide/contact-improvisation-beginners-guide.pdf" download data-gn="pdf">Download the PDF</a></span><button class="gn-x" type="button" aria-label="Dismiss"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button></div>
 <script>
 (function () {
@@ -350,7 +401,7 @@
     <div class="answer"><div class="label">TL;DR</div><p>Fundamentals is eight Friday contact improv classes, 7 to 9 PM at Inner Motion Dance Studio in Hallandale Beach, from 2 October to 20 November 2026. Each class stands alone, so join any week. Max Petrusenko teaches it. It costs $20 online or $30 to $50 at the door, pay what you can, with no partner or experience needed.</p></div>
     <p class="lede">A taught class series that starts Contact Improvisation from the beginning: giving and taking weight, keeping a rolling point of contact, falling, and reading a partner without words. Eight Friday evenings at Inner Motion Dance Studio, 2 October to 20 November 2026.</p>
     <div class="btn-row">
-      <div class="buy-button"><button class="btn primary" type="button" id="buy-fundamentals-hero" data-kind="class" data-endpoint="https://newsletter-api.max-petrusenko.workers.dev/api/checkout" data-sending="Opening checkout." data-error="That did not go through. Try again, or email hello@miamicontactimprov.com." data-closed="Online sales closed, pay at the door ($30)." data-code-applied="Code {code} applied at checkout" data-code-invalid="That code is no longer valid">Buy ticket &ndash; $20</button><p class="buy-code" role="status" hidden></p><p class="buy-status" role="status" aria-live="polite"></p></div>
+      <div class="buy-button"><button class="btn primary" type="button" id="buy-fundamentals-hero" data-kind="class" data-endpoint="https://newsletter-api.max-petrusenko.workers.dev/api/checkout" data-sending="Opening checkout." data-error="That did not go through. Try again, or email hello@miamicontactimprov.com." data-closed="Online sales closed, pay at the door ($30)." data-code-applied="Code {code} applied at checkout" data-code-invalid="That code is no longer valid">Buy ticket &ndash; $20, $30 after 3pm on Friday</button><p class="buy-code" role="status" hidden></p><p class="buy-status" role="status" aria-live="polite"></p></div>
       <a class="btn secondary" href="https://maps.apple.com/?q=216+NE+1st+Ave,+Hallandale+Beach,+FL+33009" rel="noopener">216 NE 1st Ave, Hallandale Beach</a>
       <a class="btn secondary" href="/your-first-jam">Never been to a jam?</a>
     </div>
@@ -452,7 +503,7 @@
     <p>The full protocol is on <a href="/safety-and-consent">safety and consent</a>. The short version applies in a class as much as in a jam: keep a single point of contact, keep your own feet available, roll out of a fall instead of bracing with your arms, decline anything you want to decline and take a decline without asking why, and step out of a dance when it ends.</p>
 
     <h2>Questions about the series</h2>
-    <h3>Do I need a partner or any experience for the Fundamentals series?</h3><p>No. The series starts at the beginning and assumes no dance background. Most people arrive alone, and every partner exercise is done with whoever is standing next to you.</p><h3>Do I have to come to all eight classes?</h3><p>No. Each class stands on its own, so you can drop into any one of the eight. Coming to all of them is what turns the material into dancing, and it is not required.</p><h3>How much does a class cost?</h3><p>$20 online, booked in advance through the button on this page. Promotion codes apply, and new codes go out monthly to subscribers. Online sales close two hours before each class; after that it is $30 to $50 pay-what-you-can at the door.</p><h3>How do I book?</h3><p>Buy the $20 online ticket above, any time until two hours before the class starts. No booking is needed to come to the door either: every class accepts $30 to $50 pay-what-you-can, no advance registration, right up to 9:00.</p><h3>Where is it, and how do I get there?</h3><p>Inner Motion Dance Studio, 216 NE 1st Ave, Hallandale Beach, FL 33009, on the north edge of Miami just past Aventura on US-1.</p><h3>Who teaches it?</h3><p>Max Petrusenko, who also maintains this website. That is why this page reads as the organiser describing his own class, and why the entry in the jam list carries the same disclosure.</p><h3>Is this the same thing as the Friday jam?</h3><p>No. The jam is open dancing with no teacher and no plan. This is a taught class, and every class ends with an open dance so the material is used straight away.</p><h3>What should I wear and bring?</h3><p>Clothes you can roll in, covering your back, shoulders and knees, with no zips, buckles or hard seams. Bare feet or soft socks, a full water bottle and a towel. Rings and watches come off at the edge.</p><h3>What if $20 is out of reach this week?</h3><p>Say so before the class. One email is enough, and it gets sorted without a conversation about your circumstances.</p>
+    <h3>Do I need a partner or any experience for the Fundamentals series?</h3><p>No. The series starts at the beginning and assumes no dance background. Most people arrive alone, and every partner exercise is done with whoever is standing next to you.</p><h3>Do I have to come to all eight classes?</h3><p>No. Each class stands on its own, so you can drop into any one of the eight. Coming to all of them is what turns the material into dancing, and it is not required.</p><h3>How much does a class cost?</h3><p>$20 online ($30 after 3pm on Friday), booked in advance through the button on this page. Promotion codes apply, and new codes go out monthly to subscribers. Online sales close two hours before each class; after that it is $30 to $50 pay-what-you-can at the door.</p><h3>How do I book?</h3><p>Buy the $20 online ticket above, any time until two hours before the class starts. No booking is needed to come to the door either: every class accepts $30 to $50 pay-what-you-can, no advance registration, right up to 9:00.</p><h3>Where is it, and how do I get there?</h3><p>Inner Motion Dance Studio, 216 NE 1st Ave, Hallandale Beach, FL 33009, on the north edge of Miami just past Aventura on US-1.</p><h3>Who teaches it?</h3><p>Max Petrusenko, who also maintains this website. That is why this page reads as the organiser describing his own class, and why the entry in the jam list carries the same disclosure.</p><h3>Is this the same thing as the Friday jam?</h3><p>No. The jam is open dancing with no teacher and no plan. This is a taught class, and every class ends with an open dance so the material is used straight away.</p><h3>What should I wear and bring?</h3><p>Clothes you can roll in, covering your back, shoulders and knees, with no zips, buckles or hard seams. Bare feet or soft socks, a full water bottle and a towel. Rings and watches come off at the edge.</p><h3>What if $20 is out of reach this week?</h3><p>Say so before the class. One email is enough, and it gets sorted without a conversation about your circumstances.</p>
     </div>
     <div class="band"><h2>Come to the first one, or to any of them.</h2><p>No booking is needed to pay at the door. If you want to ask something first, one email is enough.</p><div class="btn-row"><a class="btn primary" href="mailto:hello@miamicontactimprov.com">Email the teacher</a><a class="btn secondary" href="/your-first-jam">Your first jam, step by step</a><a class="btn secondary" href="/miami-jams">All verified sessions</a></div></div>
     <div class="cite"><div class="label">Cite this page</div><p>Miami Contact Improv (2026). <em>Contact improv fundamentals in Miami</em>. miamicontactimprov.com. https://miamicontactimprov.com/fundamentals</p></div>
@@ -874,23 +925,61 @@
     }, 250);
   }
 
-  // ---- success page: personalise from the checkout redirect's query string ----
-  // No ticket ID, no QR - this page works purely off ?kind=, ?event_date= and
-  // ?amount=, which is all a redirect from Stripe Checkout can hand it. The
-  // server-rendered line above is already a correct generic sentence; this only
-  // overwrites it when the params are present and parse cleanly.
+  // ---- success page: confirm the payment, show the ticket, personalise the line ----
+  // ?kind= and ?event_date= only reword the sentence. The ticket and the
+  // `checkout_completed` event both wait for the Worker to confirm with Stripe that
+  // ?session_id= was paid, and the event fires once per session (a reload or a
+  // shared link does not count again).
   (function () {
     var q = new URLSearchParams(window.location.search);
     var kind = q.get('kind');
-    var amount = q.get('amount');
-    try {
-      if (window.posthog && kind) {
-        posthog.capture('checkout_completed', {
-          kind: kind,
-          amount: amount ? parseInt(amount, 10) : null,
-        });
-      }
-    } catch (e) {}
+    var sid = q.get('session_id');
+    // Take the session id out of the address bar before anything can record it: PostHog
+    // reads the URL for $current_url, and the id should not end up in analytics, history
+    // sharing or a copied link. kind and event_date stay.
+    if (sid) {
+      try {
+        q.delete('session_id');
+        var qs = q.toString();
+        window.history.replaceState(window.history.state, '', window.location.pathname + (qs ? '?' + qs : '') + window.location.hash);
+      } catch (e) {}
+    }
+    function confirmTicket(attempt) {
+      // 502 = the Worker could not reach Stripe right now; the payment is not in doubt, so
+      // retry a few times with growing pauses before giving up.
+      fetch('https://newsletter-api.max-petrusenko.workers.dev/api/ticket?session_id=' + encodeURIComponent(sid))
+        .then(function (r) {
+          if (r.status === 502 && attempt < 3) {
+            setTimeout(function () { confirmTicket(attempt + 1); }, 1000 * Math.pow(2, attempt));
+            return null;
+          }
+          return r.ok ? r.json() : null;
+        })
+        .then(function (t) {
+          if (!t || !t.paid) return;
+          var key = 'mci_checkout_completed_' + sid;
+          var seen = false;
+          try { seen = !!localStorage.getItem(key); } catch (e) {}
+          if (!seen) {
+            // Mark it seen only once capture has actually been called, so a missing or
+            // blocked PostHog does not burn the one chance to count this purchase.
+            try {
+              if (window.posthog) {
+                posthog.capture('checkout_completed', { kind: t.kind, amount: t.amount });
+                try { localStorage.setItem(key, '1'); } catch (e) {}
+              }
+            } catch (e) {}
+          }
+          var box = document.getElementById('mci-ticket');
+          var img = document.getElementById('mci-ticket-qr');
+          if (box && img && t.qr_svg) {
+            img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(t.qr_svg);
+            box.hidden = false;
+          }
+        })
+        .catch(function () {});
+    }
+    if (sid && /^cs_(test|live)_[A-Za-z0-9]+$/.test(sid) && window.fetch) confirmTicket(0);
 
     var line = document.getElementById('mci-success-line');
     if (!line) return;

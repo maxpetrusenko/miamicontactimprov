@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Chapter 1: What Contact Improv Is | Beginner's Guide</title>
+<title>Contact Improvisation: What It Is | Beginner's Guide</title>
 <meta name="description" content="Chapter 1 of the free beginner's guide to contact improvisation: a dance with no steps, why that helps a newcomer, and two exercises to try today.">
 <link rel="canonical" href="https://miamicontactimprov.com/guide/what-contact-improvisation-is">
 <link rel="alternate" hreflang="en" href="https://miamicontactimprov.com/guide/what-contact-improvisation-is">
 <link rel="alternate" hreflang="x-default" href="https://miamicontactimprov.com/guide/what-contact-improvisation-is">
-<meta name="seo-variants" content="h005=s;h021=s;h003=c;h013=c;h014=c;h015=c;h022=c">
+<meta name="seo-variants" content="h005=s;h021=s;h003=c;h013=c;h014=c;h015=c;h022=c;h001=v">
 <meta name="theme-color" content="#F3EDE1">
 <meta name="color-scheme" content="light">
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
@@ -18,7 +18,7 @@
 <meta name="ICBM" content="25.987, -80.148">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Miami Contact Improv">
-<meta property="og:title" content="Chapter 1: What Contact Improv Is | Beginner's Guide">
+<meta property="og:title" content="Contact Improvisation: What It Is | Beginner's Guide">
 <meta property="og:description" content="Chapter 1 of the free beginner's guide to contact improvisation: a dance with no steps, why that helps a newcomer, and two exercises to try today.">
 <meta property="og:url" content="https://miamicontactimprov.com/guide/what-contact-improvisation-is">
 <meta property="og:image" content="https://miamicontactimprov.com/assets/og.png?v=01ea9b2b">
@@ -28,7 +28,7 @@
 <meta property="og:locale" content="en_US">
 
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Chapter 1: What Contact Improv Is | Beginner's Guide">
+<meta name="twitter:title" content="Contact Improvisation: What It Is | Beginner's Guide">
 <meta name="twitter:description" content="Chapter 1 of the free beginner's guide to contact improvisation: a dance with no steps, why that helps a newcomer, and two exercises to try today.">
 <meta name="twitter:image" content="https://miamicontactimprov.com/assets/og.png?v=01ea9b2b">
 <link rel="icon" href="/assets/favicon-32.png" sizes="32x32" type="image/png">
@@ -37,7 +37,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Poppins:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="/assets/site.css?v=e39bd2f0">
+<link rel="stylesheet" href="/assets/site.css?v=0196aa25">
 <link rel="alternate" type="text/plain" href="https://miamicontactimprov.com/llms.txt" title="llms.txt">
 <style>
 .guide-crumbs { font-size: 0.82rem; letter-spacing: 0.03em; margin: 0 0 18px; color: var(--muted); }
@@ -65,7 +65,8 @@
       ],
       "url": "https://miamicontactimprov.com/",
       "sameAs": [
-        "https://www.instagram.com/miamicontactimprov/"
+        "https://www.instagram.com/miamicontactimprov/",
+        "https://www.google.com/maps?cid=9140096532181038487"
       ],
       "description": "Miami Contact Improv is an independent, non-commercial community resource mapping Contact Improvisation practice across Miami-Dade and Broward County, Florida.",
       "disambiguatingDescription": "Miami Contact Improv is an independent, non-commercial community resource mapping Contact Improvisation practice across Miami-Dade and Broward County, Florida. It is not a studio or membership body: it runs one weekly community jam on Fridays in Miami and one eight-week class series for beginners at the same studio, both listed on the same terms as every other session; it takes no bookings, charges no listing fee, and it is not miamiimprov.com, the comedy theatre that dominates search for the bare word 'improv'.",
@@ -206,8 +207,8 @@
   <div class="wrap">
     <nav class="guide-crumbs" aria-label="Breadcrumb"><a href="/">Home</a> &rsaquo; <a href="/guide/">Guide</a> &rsaquo; <span aria-current="page">What contact improvisation is</span></nav>
     <p class="eyebrow">Beginner's guide &middot; chapter 1 of 8</p>
-    <h1>What contact improvisation is.</h1>
-    <p class="lede">A dance with no steps, built on curiosity. Start here if you have never seen one.</p>
+    <h1>Contact improvisation: what it is.</h1>
+    <p class="lede">Contact improvisation is a dance with no steps, built on curiosity. Start here if you have never seen one.</p>
   </div>
 </section>
 
@@ -245,6 +246,7 @@
   </div>
 </section>
 
+<section class="section"><div class="wrap"><h2>Contact improvisation in one paragraph</h2><div class="prose"><p>Contact improvisation is a partnered, improvised dance that Steve Paxton developed in 1972. Two or more dancers keep a moving point of contact and trade weight through gravity and momentum. There is no set choreography and no dance training required. The <a href="/what-is-contact-improvisation">short answer page</a> and the <a href="/history">history</a> go further.</p></div></div></section>
 </main>
 <div class="scroll-controls" id="scroll-controls" aria-hidden="true">
   <button class="to-top" type="button" aria-label="Scroll to top">
@@ -659,23 +661,61 @@
     }, 250);
   }
 
-  // ---- success page: personalise from the checkout redirect's query string ----
-  // No ticket ID, no QR - this page works purely off ?kind=, ?event_date= and
-  // ?amount=, which is all a redirect from Stripe Checkout can hand it. The
-  // server-rendered line above is already a correct generic sentence; this only
-  // overwrites it when the params are present and parse cleanly.
+  // ---- success page: confirm the payment, show the ticket, personalise the line ----
+  // ?kind= and ?event_date= only reword the sentence. The ticket and the
+  // `checkout_completed` event both wait for the Worker to confirm with Stripe that
+  // ?session_id= was paid, and the event fires once per session (a reload or a
+  // shared link does not count again).
   (function () {
     var q = new URLSearchParams(window.location.search);
     var kind = q.get('kind');
-    var amount = q.get('amount');
-    try {
-      if (window.posthog && kind) {
-        posthog.capture('checkout_completed', {
-          kind: kind,
-          amount: amount ? parseInt(amount, 10) : null,
-        });
-      }
-    } catch (e) {}
+    var sid = q.get('session_id');
+    // Take the session id out of the address bar before anything can record it: PostHog
+    // reads the URL for $current_url, and the id should not end up in analytics, history
+    // sharing or a copied link. kind and event_date stay.
+    if (sid) {
+      try {
+        q.delete('session_id');
+        var qs = q.toString();
+        window.history.replaceState(window.history.state, '', window.location.pathname + (qs ? '?' + qs : '') + window.location.hash);
+      } catch (e) {}
+    }
+    function confirmTicket(attempt) {
+      // 502 = the Worker could not reach Stripe right now; the payment is not in doubt, so
+      // retry a few times with growing pauses before giving up.
+      fetch('https://newsletter-api.max-petrusenko.workers.dev/api/ticket?session_id=' + encodeURIComponent(sid))
+        .then(function (r) {
+          if (r.status === 502 && attempt < 3) {
+            setTimeout(function () { confirmTicket(attempt + 1); }, 1000 * Math.pow(2, attempt));
+            return null;
+          }
+          return r.ok ? r.json() : null;
+        })
+        .then(function (t) {
+          if (!t || !t.paid) return;
+          var key = 'mci_checkout_completed_' + sid;
+          var seen = false;
+          try { seen = !!localStorage.getItem(key); } catch (e) {}
+          if (!seen) {
+            // Mark it seen only once capture has actually been called, so a missing or
+            // blocked PostHog does not burn the one chance to count this purchase.
+            try {
+              if (window.posthog) {
+                posthog.capture('checkout_completed', { kind: t.kind, amount: t.amount });
+                try { localStorage.setItem(key, '1'); } catch (e) {}
+              }
+            } catch (e) {}
+          }
+          var box = document.getElementById('mci-ticket');
+          var img = document.getElementById('mci-ticket-qr');
+          if (box && img && t.qr_svg) {
+            img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(t.qr_svg);
+            box.hidden = false;
+          }
+        })
+        .catch(function () {});
+    }
+    if (sid && /^cs_(test|live)_[A-Za-z0-9]+$/.test(sid) && window.fetch) confirmTicket(0);
 
     var line = document.getElementById('mci-success-line');
     if (!line) return;

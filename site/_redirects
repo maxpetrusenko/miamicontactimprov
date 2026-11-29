@@ -67,6 +67,18 @@
 /success.html  /success  301
 /success/index.html  /success  301
 /success/  /success  301
+/membership.html  /membership  301
+/membership/index.html  /membership  301
+/membership/  /membership  301
+/membership/success.html  /membership/success  301
+/membership/success/index.html  /membership/success  301
+/membership/success/  /membership/success  301
+/membership/manage.html  /membership/manage  301
+/membership/manage/index.html  /membership/manage  301
+/membership/manage/  /membership/manage  301
+/checkin.html  /checkin  301
+/checkin/index.html  /checkin  301
+/checkin/  /checkin  301
 /blog/index.html  /blog/  301
 /blog/contact-improv-class-miami-what-to-expect.html  /blog/contact-improv-class-miami-what-to-expect  301
 /blog/contact-improv-class-miami-what-to-expect/index.html  /blog/contact-improv-class-miami-what-to-expect  301
@@ -181,6 +193,7 @@
 # Pages does not fill :code into a query string, so /t/<CODE> serves the /t/ page (target is the clean URL: Pages 308s /t/index.html),
 # whose script reads the code from the path and goes to /pricing?code=<CODE>.
 /t/*  /t/  200
+/checkin/*  /checkin  200
 
 # Clean-URL safety net. Cloudflare Pages serves /miami.html at /miami, but the
 # .html form is still reachable, which is a second URL for the same page. These
