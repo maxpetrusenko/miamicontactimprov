@@ -9,7 +9,7 @@
 <link rel="alternate" hreflang="en" href="https://miamicontactimprov.com/videos">
 <link rel="alternate" hreflang="es" href="https://miamicontactimprov.com/es/videos">
 <link rel="alternate" hreflang="x-default" href="https://miamicontactimprov.com/videos">
-<meta name="seo-variants" content="h005=s;h021=s;h003=c;h013=c;h014=c;h015=c;h022=c">
+<meta name="seo-variants" content="h005=s;h021=s;h003=c;h013=c;h014=c;h015=c;h022=c;h001=c">
 <meta name="theme-color" content="#F3EDE1">
 <meta name="color-scheme" content="light">
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
@@ -38,7 +38,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Poppins:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="/assets/site.css?v=e39bd2f0">
+<link rel="stylesheet" href="/assets/site.css?v=0196aa25">
 <link rel="alternate" type="text/plain" href="https://miamicontactimprov.com/llms.txt" title="llms.txt">
 <script type="application/ld+json">
 {
@@ -54,7 +54,8 @@
       ],
       "url": "https://miamicontactimprov.com/",
       "sameAs": [
-        "https://www.instagram.com/miamicontactimprov/"
+        "https://www.instagram.com/miamicontactimprov/",
+        "https://www.google.com/maps?cid=9140096532181038487"
       ],
       "description": "Miami Contact Improv is an independent, non-commercial community resource mapping Contact Improvisation practice across Miami-Dade and Broward County, Florida.",
       "disambiguatingDescription": "Miami Contact Improv is an independent, non-commercial community resource mapping Contact Improvisation practice across Miami-Dade and Broward County, Florida. It is not a studio or membership body: it runs one weekly community jam on Fridays in Miami and one eight-week class series for beginners at the same studio, both listed on the same terms as every other session; it takes no bookings, charges no listing fee, and it is not miamiimprov.com, the comedy theatre that dominates search for the bare word 'improv'.",
@@ -701,6 +702,56 @@
 <a class="skip-link" href="#main">Skip to content</a>
 <div id="grain" aria-hidden="true"></div>
 <div class="page">
+<div class="bf-bar" id="mci-bf-bar" hidden><span>Black Friday, Nov 27 to Dec 1: join as a member and bring a friend free, once a month for three months. <a href="/membership?utm_source=site&utm_medium=bf-bar&utm_campaign=bf-2026" data-bf="bar">See memberships</a></span></div>
+<script>
+(function () {
+  if (window.mciBf) return;
+  var START = Date.parse('2026-11-27T00:00:00-05:00'), END = Date.parse('2026-12-01T23:59:59.999-05:00');
+  var FIELDS = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term'];
+  var utm = {};
+  try {
+    var q = new URLSearchParams(window.location.search);
+    var saved = {};
+    try { saved = JSON.parse(sessionStorage.getItem('mci_utm') || '{}') || {}; } catch (e) {}
+    var fresh = false;
+    FIELDS.forEach(function (f) { var v = q.get(f); if (v) { saved[f] = String(v).slice(0, 80); fresh = true; } });
+    utm = saved;
+    if (fresh) { try { sessionStorage.setItem('mci_utm', JSON.stringify(saved)); } catch (e) {} }
+  } catch (e) {}
+  var seen = false;
+  window.mciBf = {
+    start: START, end: END,
+    active: function (now) { now = now || Date.now(); return now >= START && now <= END; },
+    utm: function () { var o = {}; for (var k in utm) o[k] = utm[k]; return o; },
+    capture: function (name, props) {
+      try {
+        if (!window.posthog) return;
+        var p = props || {};
+        for (var k in utm) if (!(k in p)) p[k] = utm[k];
+        posthog.capture(name, p);
+      } catch (e) {}
+    },
+    // bf_view: once per page load, by whichever BF surface rendered first.
+    viewOnce: function (surface) {
+      if (seen) return;
+      seen = true;
+      window.mciBf.capture('bf_view', { surface: surface, offer_active: window.mciBf.active() });
+    }
+  };
+})();
+</script>
+<script>
+(function () {
+  var bar = document.getElementById('mci-bf-bar');
+  if (!bar || !window.mciBf || !window.mciBf.active()) return;
+  bar.hidden = false;
+  window.mciBf.viewOnce('bar');
+  bar.addEventListener('click', function (e) {
+    var a = e.target.closest ? e.target.closest('[data-bf]') : null;
+    if (a) window.mciBf.capture('bf_click', { surface: a.getAttribute('data-bf') });
+  });
+})();
+</script>
 <div class="gn-bar" id="mci-guide-bar"><a class="gn-tag" href="/guide/" data-gn="guide">Free</a><span><span class="gn-long"><a class="gn-title" href="/guide/" data-gn="guide">Contact Improvisation, a Beginner&rsquo;s Guide.</a> </span><span class="gn-short">Free beginner&rsquo;s guide. </span><a class="gn-pdf" href="/guide/contact-improvisation-beginners-guide.pdf" download data-gn="pdf">Download the PDF</a></span><button class="gn-x" type="button" aria-label="Dismiss"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button></div>
 <script>
 (function () {
@@ -1238,23 +1289,61 @@
     }, 250);
   }
 
-  // ---- success page: personalise from the checkout redirect's query string ----
-  // No ticket ID, no QR - this page works purely off ?kind=, ?event_date= and
-  // ?amount=, which is all a redirect from Stripe Checkout can hand it. The
-  // server-rendered line above is already a correct generic sentence; this only
-  // overwrites it when the params are present and parse cleanly.
+  // ---- success page: confirm the payment, show the ticket, personalise the line ----
+  // ?kind= and ?event_date= only reword the sentence. The ticket and the
+  // `checkout_completed` event both wait for the Worker to confirm with Stripe that
+  // ?session_id= was paid, and the event fires once per session (a reload or a
+  // shared link does not count again).
   (function () {
     var q = new URLSearchParams(window.location.search);
     var kind = q.get('kind');
-    var amount = q.get('amount');
-    try {
-      if (window.posthog && kind) {
-        posthog.capture('checkout_completed', {
-          kind: kind,
-          amount: amount ? parseInt(amount, 10) : null,
-        });
-      }
-    } catch (e) {}
+    var sid = q.get('session_id');
+    // Take the session id out of the address bar before anything can record it: PostHog
+    // reads the URL for $current_url, and the id should not end up in analytics, history
+    // sharing or a copied link. kind and event_date stay.
+    if (sid) {
+      try {
+        q.delete('session_id');
+        var qs = q.toString();
+        window.history.replaceState(window.history.state, '', window.location.pathname + (qs ? '?' + qs : '') + window.location.hash);
+      } catch (e) {}
+    }
+    function confirmTicket(attempt) {
+      // 502 = the Worker could not reach Stripe right now; the payment is not in doubt, so
+      // retry a few times with growing pauses before giving up.
+      fetch('https://newsletter-api.max-petrusenko.workers.dev/api/ticket?session_id=' + encodeURIComponent(sid))
+        .then(function (r) {
+          if (r.status === 502 && attempt < 3) {
+            setTimeout(function () { confirmTicket(attempt + 1); }, 1000 * Math.pow(2, attempt));
+            return null;
+          }
+          return r.ok ? r.json() : null;
+        })
+        .then(function (t) {
+          if (!t || !t.paid) return;
+          var key = 'mci_checkout_completed_' + sid;
+          var seen = false;
+          try { seen = !!localStorage.getItem(key); } catch (e) {}
+          if (!seen) {
+            // Mark it seen only once capture has actually been called, so a missing or
+            // blocked PostHog does not burn the one chance to count this purchase.
+            try {
+              if (window.posthog) {
+                posthog.capture('checkout_completed', { kind: t.kind, amount: t.amount });
+                try { localStorage.setItem(key, '1'); } catch (e) {}
+              }
+            } catch (e) {}
+          }
+          var box = document.getElementById('mci-ticket');
+          var img = document.getElementById('mci-ticket-qr');
+          if (box && img && t.qr_svg) {
+            img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(t.qr_svg);
+            box.hidden = false;
+          }
+        })
+        .catch(function () {});
+    }
+    if (sid && /^cs_(test|live)_[A-Za-z0-9]+$/.test(sid) && window.fetch) confirmTicket(0);
 
     var line = document.getElementById('mci-success-line');
     if (!line) return;

@@ -8,7 +8,7 @@
 <link rel="canonical" href="https://miamicontactimprov.com/pricing">
 <link rel="alternate" hreflang="en" href="https://miamicontactimprov.com/pricing">
 <link rel="alternate" hreflang="x-default" href="https://miamicontactimprov.com/pricing">
-<meta name="seo-variants" content="h005=s;h021=s;h003=c;h013=c;h014=c;h015=c;h022=c">
+<meta name="seo-variants" content="h005=s;h021=s;h003=c;h013=c;h014=c;h015=c;h022=c;h001=c">
 <meta name="theme-color" content="#F3EDE1">
 <meta name="color-scheme" content="light">
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
@@ -37,7 +37,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Poppins:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="/assets/site.css?v=e39bd2f0">
+<link rel="stylesheet" href="/assets/site.css?v=0196aa25">
 <link rel="alternate" type="text/plain" href="https://miamicontactimprov.com/llms.txt" title="llms.txt">
 <script type="application/ld+json">
 {
@@ -53,7 +53,8 @@
       ],
       "url": "https://miamicontactimprov.com/",
       "sameAs": [
-        "https://www.instagram.com/miamicontactimprov/"
+        "https://www.instagram.com/miamicontactimprov/",
+        "https://www.google.com/maps?cid=9140096532181038487"
       ],
       "description": "Miami Contact Improv is an independent, non-commercial community resource mapping Contact Improvisation practice across Miami-Dade and Broward County, Florida.",
       "disambiguatingDescription": "Miami Contact Improv is an independent, non-commercial community resource mapping Contact Improvisation practice across Miami-Dade and Broward County, Florida. It is not a studio or membership body: it runs one weekly community jam on Fridays in Miami and one eight-week class series for beginners at the same studio, both listed on the same terms as every other session; it takes no bookings, charges no listing fee, and it is not miamiimprov.com, the comedy theatre that dominates search for the bare word 'improv'.",
@@ -178,6 +179,56 @@
 <a class="skip-link" href="#main">Skip to content</a>
 <div id="grain" aria-hidden="true"></div>
 <div class="page">
+<div class="bf-bar" id="mci-bf-bar" hidden><span>Black Friday, Nov 27 to Dec 1: join as a member and bring a friend free, once a month for three months. <a href="/membership?utm_source=site&utm_medium=bf-bar&utm_campaign=bf-2026" data-bf="bar">See memberships</a></span></div>
+<script>
+(function () {
+  if (window.mciBf) return;
+  var START = Date.parse('2026-11-27T00:00:00-05:00'), END = Date.parse('2026-12-01T23:59:59.999-05:00');
+  var FIELDS = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term'];
+  var utm = {};
+  try {
+    var q = new URLSearchParams(window.location.search);
+    var saved = {};
+    try { saved = JSON.parse(sessionStorage.getItem('mci_utm') || '{}') || {}; } catch (e) {}
+    var fresh = false;
+    FIELDS.forEach(function (f) { var v = q.get(f); if (v) { saved[f] = String(v).slice(0, 80); fresh = true; } });
+    utm = saved;
+    if (fresh) { try { sessionStorage.setItem('mci_utm', JSON.stringify(saved)); } catch (e) {} }
+  } catch (e) {}
+  var seen = false;
+  window.mciBf = {
+    start: START, end: END,
+    active: function (now) { now = now || Date.now(); return now >= START && now <= END; },
+    utm: function () { var o = {}; for (var k in utm) o[k] = utm[k]; return o; },
+    capture: function (name, props) {
+      try {
+        if (!window.posthog) return;
+        var p = props || {};
+        for (var k in utm) if (!(k in p)) p[k] = utm[k];
+        posthog.capture(name, p);
+      } catch (e) {}
+    },
+    // bf_view: once per page load, by whichever BF surface rendered first.
+    viewOnce: function (surface) {
+      if (seen) return;
+      seen = true;
+      window.mciBf.capture('bf_view', { surface: surface, offer_active: window.mciBf.active() });
+    }
+  };
+})();
+</script>
+<script>
+(function () {
+  var bar = document.getElementById('mci-bf-bar');
+  if (!bar || !window.mciBf || !window.mciBf.active()) return;
+  bar.hidden = false;
+  window.mciBf.viewOnce('bar');
+  bar.addEventListener('click', function (e) {
+    var a = e.target.closest ? e.target.closest('[data-bf]') : null;
+    if (a) window.mciBf.capture('bf_click', { surface: a.getAttribute('data-bf') });
+  });
+})();
+</script>
 <div class="gn-bar" id="mci-guide-bar"><a class="gn-tag" href="/guide/" data-gn="guide">Free</a><span><span class="gn-long"><a class="gn-title" href="/guide/" data-gn="guide">Contact Improvisation, a Beginner&rsquo;s Guide.</a> </span><span class="gn-short">Free beginner&rsquo;s guide. </span><a class="gn-pdf" href="/guide/contact-improvisation-beginners-guide.pdf" download data-gn="pdf">Download the PDF</a></span><button class="gn-x" type="button" aria-label="Dismiss"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button></div>
 <script>
 (function () {
@@ -235,34 +286,10 @@
 
 <section class="section">
   <div class="wrap">
-    <div class="answer"><div class="label">Short answer</div><p>A class is $20 online or $30 to $50 at the door, pay what you can. Promotion codes apply to every online ticket.</p></div>
+    <div class="answer"><div class="label">Short answer</div><p>A class is $20 online ($30 after 3pm on Friday) or $30 to $50 at the door, pay what you can. Promotion codes apply to every online ticket.</p></div>
     
-<div class="price-list">
-  <div class="price-row">
-    <div class="price-text"><strong>Class, online &mdash; $20.</strong><br>Promotion codes apply.
-      <p class="price-note">Online sales close two hours before each class; after that it is $30&ndash;$50 pay-what-you-can at the door.</p>
-    </div>
-    <div class="buy-button"><button class="btn primary" type="button" id="buy-pricing-class" data-kind="class" data-endpoint="https://newsletter-api.max-petrusenko.workers.dev/api/checkout" data-sending="Opening checkout." data-error="That did not go through. Try again, or email hello@miamicontactimprov.com." data-closed="Online sales closed, pay at the door ($30)." data-code-applied="Code {code} applied at checkout" data-code-invalid="That code is no longer valid">Buy ticket &ndash; $20</button><p class="buy-code" role="status" hidden></p><p class="buy-status" role="status" aria-live="polite"></p></div>
-  </div>
-
-  <div class="price-row">
-    <div class="price-text"><strong>Jam, online &mdash; $15.</strong><br>Promotion codes apply.
-      <p class="price-note">Not bookable yet: no jam night has its own date in the schedule yet. This row becomes a button once one does.</p>
-    </div>
-  </div>
-
-  <div class="price-row">
-    <div class="price-text"><strong>Class + jam, same day &mdash; $30.</strong><br>Promotion codes apply.
-      <p class="price-note">Not bookable yet, for the same reason as the jam row above.</p>
-    </div>
-  </div>
-
-  <div class="price-row">
-    <div class="price-text"><strong>At the door &mdash; $30&ndash;$50, pay what you can.</strong>
-      <p class="price-note">No booking. Come to the door; nobody is turned away over money.</p>
-    </div>
-  </div>
-</div>
+<div class="plans plans-3"><section class="plan"><div class="plan-top empty" aria-hidden="true">&nbsp;</div><div class="plan-body"><h2 class="plan-name">Drop-in</h2><div class="plan-price"><b>$20</b><span>/class</span></div><p class="plan-tag">Try one Friday class.</p><div class="plan-cta"><div class="buy-button"><button class="btn primary" type="button" id="buy-pricing-class" data-kind="class" data-endpoint="https://newsletter-api.max-petrusenko.workers.dev/api/checkout" data-sending="Opening checkout." data-error="That did not go through. Try again, or email hello@miamicontactimprov.com." data-closed="Online sales closed, pay at the door ($30)." data-code-applied="Code {code} applied at checkout" data-code-invalid="That code is no longer valid">Book a class</button><p class="buy-code" role="status" hidden></p><p class="buy-status" role="status" aria-live="polite"></p></div></div><ul><li>$20, $30 after 3pm on Friday</li><li>Friday class, 7:00 to 7:45</li><li>Promotion codes apply online</li><li>Online sales close 2 hours before class</li><li>At the door: $30 to $50, pay what you can</li><li>Full refund if we cancel</li></ul></div></section><section class="plan hi"><div class="plan-top">Most popular</div><div class="plan-body"><h2 class="plan-name">Monthly</h2><div class="plan-price"><b>$40</b><span>/month</span></div><p class="plan-tag">Four classes a month.</p><div class="plan-cta"><a class="btn primary" href="/membership?utm_source=site&amp;utm_medium=pricing&amp;utm_campaign=monthly">Join monthly</a></div><ul><li>4 classes each billing month</li><li>Unused classes don't carry over</li><li>Credit returns if we cancel a class</li><li>Cancel any time from your confirmation email</li></ul></div></section><section class="plan"><div class="plan-top empty" aria-hidden="true">&nbsp;</div><div class="plan-body"><h2 class="plan-name">Yearly</h2><div class="plan-price"><b>$260</b><span>/year</span></div><p class="plan-tag">A class every week.<span class="plan-save">$260 vs $480 paying monthly</span></p><div class="plan-cta"><a class="btn primary" href="/membership?utm_source=site&amp;utm_medium=pricing&amp;utm_campaign=yearly">Join yearly</a></div><ul><li>One class every week, 52 in the year</li><li>Credit returns if we cancel a class</li><li>Cancel any time from your confirmation email</li></ul></div></section></div>
+<table class="facts"><tr><th scope="row">Jam, online</th><td>$15. Not bookable yet: no jam night has its own date in the schedule.</td></tr><tr><th scope="row">Class + jam, same day</th><td>$30. Not bookable yet, for the same reason.</td></tr></table>
 
     <div class="answer"><div class="label">Refund policy</div><p>If we cancel a class or jam, we refund your ticket in full.</p></div>
     <div class="prose">
@@ -686,23 +713,61 @@
     }, 250);
   }
 
-  // ---- success page: personalise from the checkout redirect's query string ----
-  // No ticket ID, no QR - this page works purely off ?kind=, ?event_date= and
-  // ?amount=, which is all a redirect from Stripe Checkout can hand it. The
-  // server-rendered line above is already a correct generic sentence; this only
-  // overwrites it when the params are present and parse cleanly.
+  // ---- success page: confirm the payment, show the ticket, personalise the line ----
+  // ?kind= and ?event_date= only reword the sentence. The ticket and the
+  // `checkout_completed` event both wait for the Worker to confirm with Stripe that
+  // ?session_id= was paid, and the event fires once per session (a reload or a
+  // shared link does not count again).
   (function () {
     var q = new URLSearchParams(window.location.search);
     var kind = q.get('kind');
-    var amount = q.get('amount');
-    try {
-      if (window.posthog && kind) {
-        posthog.capture('checkout_completed', {
-          kind: kind,
-          amount: amount ? parseInt(amount, 10) : null,
-        });
-      }
-    } catch (e) {}
+    var sid = q.get('session_id');
+    // Take the session id out of the address bar before anything can record it: PostHog
+    // reads the URL for $current_url, and the id should not end up in analytics, history
+    // sharing or a copied link. kind and event_date stay.
+    if (sid) {
+      try {
+        q.delete('session_id');
+        var qs = q.toString();
+        window.history.replaceState(window.history.state, '', window.location.pathname + (qs ? '?' + qs : '') + window.location.hash);
+      } catch (e) {}
+    }
+    function confirmTicket(attempt) {
+      // 502 = the Worker could not reach Stripe right now; the payment is not in doubt, so
+      // retry a few times with growing pauses before giving up.
+      fetch('https://newsletter-api.max-petrusenko.workers.dev/api/ticket?session_id=' + encodeURIComponent(sid))
+        .then(function (r) {
+          if (r.status === 502 && attempt < 3) {
+            setTimeout(function () { confirmTicket(attempt + 1); }, 1000 * Math.pow(2, attempt));
+            return null;
+          }
+          return r.ok ? r.json() : null;
+        })
+        .then(function (t) {
+          if (!t || !t.paid) return;
+          var key = 'mci_checkout_completed_' + sid;
+          var seen = false;
+          try { seen = !!localStorage.getItem(key); } catch (e) {}
+          if (!seen) {
+            // Mark it seen only once capture has actually been called, so a missing or
+            // blocked PostHog does not burn the one chance to count this purchase.
+            try {
+              if (window.posthog) {
+                posthog.capture('checkout_completed', { kind: t.kind, amount: t.amount });
+                try { localStorage.setItem(key, '1'); } catch (e) {}
+              }
+            } catch (e) {}
+          }
+          var box = document.getElementById('mci-ticket');
+          var img = document.getElementById('mci-ticket-qr');
+          if (box && img && t.qr_svg) {
+            img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(t.qr_svg);
+            box.hidden = false;
+          }
+        })
+        .catch(function () {});
+    }
+    if (sid && /^cs_(test|live)_[A-Za-z0-9]+$/.test(sid) && window.fetch) confirmTicket(0);
 
     var line = document.getElementById('mci-success-line');
     if (!line) return;
