@@ -12,7 +12,7 @@ SLUG = "contact-improv-miami-alternatives"
 ROUTE = "/contact-improv-miami-alternatives"
 
 TITLE = "Contact Improv Miami Options | Miami Contact Improv"
-DESC = ("Where to dance Contact Improvisation in Miami, compared side by side: the Friday jam, "
+DESC = ("Where to dance Contact Improvisation in Miami, side by side: the Friday jam, "
         "the Tuesday class at Dance Arts Miami, and the ecstatic dance nights people confuse with it.")
 
 ANSWER = ("Two recurring Contact Improvisation sessions could be verified in Miami-Dade and Broward: "
