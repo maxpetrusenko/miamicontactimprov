@@ -21,6 +21,7 @@ SHORT = {
     "seo_h015_open_faq": "h015",
     "seo_h022_internal_links": "h022",
     "seo_h001": "h001",
+    "seo_h008": "h008",
 }
 
 

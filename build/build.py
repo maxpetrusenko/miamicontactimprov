@@ -29,6 +29,7 @@ import content_guide  # noqa: E402
 import content_es  # noqa: E402
 import content_local  # noqa: E402
 import content_blog  # noqa: E402
+import content_compare  # noqa: E402
 import content_marketing  # noqa: E402
 import content_practice  # noqa: E402
 import locales  # noqa: E402
@@ -100,6 +101,8 @@ PAGES = [
     ("blog-levels", "en", content_blog.levels, "0.6", "monthly", None),
     ("blog-small-dance", "en", content_blog.small_dance, "0.6", "monthly", None),
     ("blog-solo-practice", "en", content_blog.solo_practice, "0.6", "monthly", None),
+    *([("contact-improv-miami-alternatives", "en", content_compare.build, "0.7", "monthly", None)]
+      if seo_flags.site_enabled("seo_h008") else []),
     ("blog-first-jam", "en", content_blog.first_jam, "0.6", "monthly", None),
     ("blog-weight-sharing", "en", content_blog.weight_sharing, "0.6", "monthly", None),
     ("blog-falling", "en", content_blog.falling, "0.6", "monthly", None),
