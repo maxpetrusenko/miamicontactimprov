@@ -21,6 +21,8 @@ link byte-identical, and a prefix groups a locale under one directory so a third
 language is one row here.
 """
 
+import seo_flags
+
 SITE = "https://miamicontactimprov.com"
 
 DEFAULT = "en"
@@ -91,6 +93,10 @@ ROUTES = {
     "guide-print": {"en": "/guide/print"},
 }
 
+# H008 (seo_h008): the comparison page exists only while its site flag is on.
+if seo_flags.site_enabled("seo_h008"):
+    ROUTES["contact-improv-miami-alternatives"] = {"en": "/contact-improv-miami-alternatives"}
+
 GUIDE_SLUGS = (
     "what-contact-improvisation-is",
     "the-floor-is-your-first-partner",
@@ -110,6 +116,7 @@ ORDER = [
     ("start", "en"), ("start", "es"),
     ("events", "en"), ("contact", "en"),
     ("blog", "en"), ("blog-miami-class", "en"), ("blog-levels", "en"), ("blog-small-dance", "en"), ("blog-solo-practice", "en"),
+    *([("contact-improv-miami-alternatives", "en")] if seo_flags.site_enabled("seo_h008") else []),
     ("blog-first-jam", "en"), ("blog-weight-sharing", "en"),
     ("blog-falling", "en"), ("blog-consent", "en"), ("blog-no-music", "en"),
     ("what-is-contact-improvisation", "en"), ("what-is-contact-improvisation", "es"),
