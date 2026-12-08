@@ -20,7 +20,8 @@ SCRIPT = r"""<script>
   var done = document.getElementById('tourist-done');
   var MSG = {
     created: 'Check your email. Your code is on its way.',
-    already: 'A code was already issued to you. We sent it again.'
+    already: 'A code was already issued to you. We sent it again.',
+    recent: 'We already sent your code a few minutes ago. Check your inbox and spam folder.'
   };
   function say(t) { status.textContent = t; }
   form.addEventListener('submit', function (e) {
@@ -41,7 +42,7 @@ SCRIPT = r"""<script>
       .then(function (res) {
         if (res.s === 200 && res.d && res.d.ok) {
           form.hidden = true;
-          done.querySelector('p').textContent = MSG[res.d.status] || MSG.created;
+          done.querySelector('p').textContent = (res.d.status === 'already' && res.d.resent === false ? MSG.recent : MSG[res.d.status]) || MSG.created;
           done.hidden = false;
           return;
         }

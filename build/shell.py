@@ -462,6 +462,15 @@ POPUP_HEADING = {
 POPUP_CLOSE_LABEL = {"en": "Close", "es": "Cerrar"}
 
 
+# Pages that pitch their own offer: no site-wide 10% popup or ribbon. /admin/tourist is
+# served by a Pages Function with its own markup and never carries the popup either.
+NO_POPUP_PATHS = ("/tourist", "/admin/tourist")
+
+
+def popup_suppressed(path):
+    return (path or "").rstrip("/") in NO_POPUP_PATHS
+
+
 def newsletter_popup(lang, path):
     """The site-wide signup modal, injected once per page by page().
 
@@ -1121,7 +1130,7 @@ def page(title, description, path, body, *, jsonld="", bg_video=None, bg_youtube
 def _assemble(title, description, path, body, jsonld, bg_video, bg_youtube, og_type, lang, extra_head):
     return (
         head(title, description, path, jsonld=jsonld, og_type=og_type, lang=lang, extra_head=extra_head)
-        + "\n<body>\n"
+        + ("\n<body data-no-popup>\n" if popup_suppressed(path) else "\n<body>\n")
         + f'<a class="skip-link" href="#main">{SKIP_LABELS.get(lang, SKIP_LABELS["en"])}</a>\n'
         + '<div id="grain" aria-hidden="true"></div>\n'
         + '<div class="page">\n'
@@ -1135,9 +1144,9 @@ def _assemble(title, description, path, body, jsonld, bg_video, bg_youtube, og_t
         + "\n"
         + footer(lang, path=path)
         + "\n</div>\n"
-        + newsletter_popup(lang, path)
+        + ("" if popup_suppressed(path) else newsletter_popup(lang, path))
         + "\n"
-        + signup.ribbon(lang)
+        + ("" if popup_suppressed(path) else signup.ribbon(lang))
         + "\n"
         + body_script()
         + "\n"
