@@ -98,6 +98,9 @@ jobs:
       - name: Negative control (the Event endDate/performer rules must reject a stripped page)
         run: python3 tools/negative_control_events.py --site site
 
+      - name: Test the /tourist Pages Functions
+        run: node --test tests/tourist.test.mjs
+
       - name: Deploy to Cloudflare Pages
         if: (github.event_name == 'push' && github.ref == 'refs/heads/main') || github.event_name == 'workflow_dispatch' || (github.event_name == 'schedule' && github.ref == 'refs/heads/main')
         env:

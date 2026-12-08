@@ -23,7 +23,7 @@ PORTAL_ENDPOINT = API + "/portal"
 BAR_HREF = "/membership?utm_source=site&utm_medium=bf-bar&utm_campaign=bf-2026"
 
 # Pages that never carry the strip: checkout hand-offs, member-only pages, the short link.
-HIDDEN_PATHS = ("/pay", "/success", "/membership/success", "/membership/manage", "/checkin")
+HIDDEN_PATHS = ("/pay", "/success", "/membership/success", "/membership/manage", "/checkin", "/tourist")
 
 
 def shows(path, lang):
