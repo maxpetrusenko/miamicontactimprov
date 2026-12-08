@@ -189,6 +189,9 @@ def main():
             (root / "tools").mkdir(parents=True)
             shutil.copytree(ROOT / "build", root / "build")
             shutil.copyfile(GATE, root / "tools" / "gate.py")
+            # build/seo_flags.py reads seo-flags.json from the repo root (imported by
+            # build/locales.py); without it the gate cannot load locales and exits 2.
+            shutil.copyfile(ROOT / "seo-flags.json", root / "seo-flags.json")
             with (root / "build" / "listings.py").open("a", encoding="utf-8") as handle:
                 handle.write(f"\n\n# negative-control injection\n{snippet}")
             code, out = run_gate(site, root=root)
