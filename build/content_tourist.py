@@ -65,7 +65,7 @@ def tourist():
 
 <div class="mci-contact-grid">
   <div class="intro">
-    <p>Tell us who you are and we will email you a one-time code. Show it at the door on any Friday, 7&ndash;9 PM, and your second class is on us.</p>
+    <p>Sign up and we will email you a one-time code. Bring it to any Friday class, 7 to 9 PM, and your second class is free.</p>
   </div>
 
   <form class="mci-form" id="tourist-form" novalidate>

@@ -64,9 +64,8 @@ export function buildEmail({ name, code, again }) {
   ].join("\n");
   const html = `<div style="font-family:Georgia,serif;color:#171512;background:#F3EDE1;padding:24px;max-width:520px">
 <p>Hi ${esc(first)},</p>
-<p>${lead} Your second Contact Improv class is free. Show this code at the door:</p>
-<p style="font-size:28px;letter-spacing:2px;font-weight:bold;margin:16px 0">${esc(code)}</p>
-<p>The code works once. Class is every Friday, 7&ndash;9 PM, at Inner Motion Dance Studio, 216 NE 1st Ave, Hallandale Beach.</p>
+<p>${lead} Your second Contact Improv class is free. Show this code at the door: <b style="font-size:20px;letter-spacing:1px">${esc(code)}</b>.</p>
+<p>The code works once. Class is every Friday, 7 to 9 PM, at Inner Motion Dance Studio, 216 NE 1st Ave, Hallandale Beach.</p>
 <p>See the next date and save your spot: <a href="https://luma.com/miamicontactimprov" style="color:#9C5A38">luma.com/miamicontactimprov</a></p>
 <p>See you on the floor,<br>Miami Contact Improv</p>
 </div>`;
