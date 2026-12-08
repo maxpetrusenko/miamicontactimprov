@@ -19,7 +19,7 @@ GUIDE_TITLE = "Contact Improvisation: A Beginner's Guide"
 MODIFIED = "2026-11-09"
 
 # Pages that stay reachable but are not for search: not listed in the sitemap or llms files.
-NOINDEX_ROUTES = ("/guide/print",)
+NOINDEX_ROUTES = ("/guide/print", "/tourist")
 
 ROBOTS_INDEX = 'content="index, follow, max-image-preview:large, max-snippet:-1"'
 ROBOTS_NOINDEX = 'content="noindex, follow"'

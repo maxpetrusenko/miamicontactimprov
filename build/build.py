@@ -22,6 +22,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import content_checkout  # noqa: E402
 import content_membership  # noqa: E402
 import content_checkin  # noqa: E402
+import content_tourist  # noqa: E402
 import ticket_link  # noqa: E402
 import content_core  # noqa: E402
 import content_directory  # noqa: E402
@@ -96,6 +97,7 @@ PAGES = [
     ("membership-success", "en", content_membership.membership_success, "0.1", "yearly", None),
     ("membership-manage", "en", content_membership.membership_manage, "0.1", "yearly", None),
     ("checkin", "en", content_checkin.checkin, "0.1", "yearly", None),
+    ("tourist", "en", content_tourist.tourist, "0.1", "yearly", None),
     ("blog", "en", content_blog.index, "0.7", "weekly", None),
     ("blog-miami-class", "en", content_blog.miami_class, "0.7", "monthly", None),
     ("blog-levels", "en", content_blog.levels, "0.6", "monthly", None),

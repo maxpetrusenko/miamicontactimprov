@@ -99,3 +99,24 @@ Push to `main`. `.github/workflows/publish.yml` builds, gates, deploys to Cloudf
 Pages project `miamicontactimprov`, verifies the custom domain serves the new build,
 then pings IndexNow. The gates and the deploy are in one job on purpose: a red gate
 must abort the deploy, not run beside it.
+
+## /tourist: one-time "second class free" codes
+
+`/tourist` (noindex, unlisted) takes name, email, phone and a first-time checkbox, then emails a
+one-time code (`MCI-XXXXXX`) from hello@miamicontactimprov.com through Resend.
+
+- Page: `build/content_tourist.py`. Backend: Cloudflare Pages Functions in `functions/`
+  (`api/tourist.js`, `api/tourist-admin.js`, `admin/tourist.js`), shipped by the normal
+  `wrangler pages deploy site` step.
+- Storage: D1 database `mci-tourist`, table `tourist_codes` (`migrations/0001_tourist_codes.sql`).
+  `code`, `email` and `phone` are UNIQUE, so one code per person. Gmail dots and `+tags` are
+  collapsed. A repeat signup gets "already issued" and the existing code is emailed again to
+  the address on file (5 minute cooldown). Spam: hidden honeypot field.
+- Bindings and secrets live on the Pages project, not in git: D1 binding `DB`, secrets
+  `RESEND_API_KEY` and `TOURIST_ADMIN_TOKEN`. Doppler `api_keys/prd` holds the source values
+  (`RESEND_API_KEY`, `MCI_TOURIST_ADMIN_TOKEN`).
+- Redeem at the door: open `https://miamicontactimprov.com/admin/tourist`, paste the admin token
+  (once per tab), enter the code (or the email or phone), tap Look up, then Mark redeemed.
+  It shows "ALREADY USED <time>" for a spent code.
+- Direct data access: `wrangler d1 execute mci-tourist --remote --command "SELECT * FROM tourist_codes"`.
+- Tests: `node --test tests/tourist.test.mjs` (also run in the publish workflow before deploy).
