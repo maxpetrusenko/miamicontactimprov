@@ -1,6 +1,7 @@
 // POST /api/tourist: issue one one-time code per person and email it.
 // One code per email and per phone (UNIQUE columns in D1). A repeat signup gets "already"
-// and the existing code is emailed again, always to the address on file.
+// and the existing code is emailed again, always to the address on file, at most once per
+// cooldown. Inside the cooldown the response says resent:false and nothing is sent.
 import { makeCode, validate, sendCodeEmail, json } from "../_lib/tourist.js";
 
 const RESEND_COOLDOWN_MS = 5 * 60 * 1000;
@@ -23,9 +24,12 @@ export async function onRequestPost({ request, env }) {
     const last = existing.email_sent_at ? Date.parse(existing.email_sent_at) : 0;
     if (Date.now() - last > RESEND_COOLDOWN_MS) {
       const ok = await sendCodeEmail(env, { to: existing.email_raw, name: existing.name, code: existing.code, again: true });
-      if (ok) await env.DB.prepare("UPDATE tourist_codes SET email_sent_at = ?1 WHERE id = ?2").bind(new Date().toISOString(), existing.id).run();
+      if (!ok) return json({ ok: false, message: "We could not send the email. Please try again in a minute." }, 502);
+      await env.DB.prepare("UPDATE tourist_codes SET email_sent_at = ?1 WHERE id = ?2").bind(new Date().toISOString(), existing.id).run();
+      return json({ ok: true, status: "already", resent: true });
     }
-    return json({ ok: true, status: "already" });
+    // Inside the cooldown nothing is sent; say so.
+    return json({ ok: true, status: "already", resent: false });
   }
 
   const now = new Date().toISOString();

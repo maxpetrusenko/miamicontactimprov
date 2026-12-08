@@ -171,7 +171,8 @@ SCRIPT = r"""<script>
     capture('newsletter_popup_closed');
     try { if (lastFocus && lastFocus.focus) lastFocus.focus(); else document.body.focus(); } catch (e) {}
   }
-  if (modal) {
+  var suppressed = document.body.hasAttribute('data-no-popup');
+  if (modal && !suppressed) {
     var closeBtn = modal.querySelector('.mci-popup-close');
     if (closeBtn) closeBtn.addEventListener('click', closeModal);
     modal.addEventListener('click', function (e) { if (e.target === modal) closeModal(); });

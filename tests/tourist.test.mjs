@@ -68,7 +68,10 @@ test("signup, repeat, redeem", async () => {
   const code = env.DB.rows[0].code;
 
   res = await signup({ request: req({ ...good, email: "other@example.com" }), env }); // same phone
-  assert.equal((await res.json()).status, "already");
+  const again = await res.json();
+  assert.equal(again.status, "already");
+  assert.equal(again.resent, false); // inside the cooldown: nothing sent, and the reply says so
+  assert.equal(sent.length, 1);
   assert.equal(env.DB.rows.length, 1);
 
   res = await signup({ request: req({ ...good, website: "spam" }), env });

@@ -54,7 +54,7 @@ jobs:
         run: python3 build/make_assets.py
 
       - name: Unit tests (robots.txt generator)
-        run: python3 -m unittest tests.test_robots tests.test_seo_flags tests.test_guide tests.test_membership_pages tests.test_checkin_page
+        run: python3 -m unittest tests.test_robots tests.test_seo_flags tests.test_guide tests.test_membership_pages tests.test_checkin_page tests.test_newsletter_offer
 
       - name: Build site
         env:

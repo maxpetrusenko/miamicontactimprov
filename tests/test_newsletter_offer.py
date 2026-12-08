@@ -14,6 +14,16 @@ import signup  # noqa: E402
 
 
 class FooterAndPopup(unittest.TestCase):
+    def test_popup_suppressed_on_tourist_only(self):
+        for path in ("/tourist", "/admin/tourist"):
+            html = shell.page("T", "d", path, "<p>x</p>")
+            self.assertIn("<body data-no-popup>", html, path)
+            self.assertNotIn('id="mci-popup"', html, path)
+            self.assertNotIn('id="mci-ribbon"', html, path)
+        html = shell.page("T", "d", "/", "<p>x</p>")
+        self.assertIn('id="mci-popup"', html)
+        self.assertNotIn("data-no-popup>", html)
+
     def test_footer_has_no_subscribe_form(self):
         for lang in ("en", "es"):
             html = shell.footer(lang, "/")
