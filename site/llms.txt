@@ -20,7 +20,21 @@ The library pages are published in both English and Spanish; the Events, Contact
 - The global CI World Jam Map at contactimprov.com carries the world's jam listings, including a Florida page.
 - Miami Contact Improv hosts a weekly class followed by an open jam every Friday, 7:00 to 9:00 PM, at Inner Motion Dance Studio, 216 NE 1st Ave, Hallandale Beach, FL 33009, from 2 October 2026. $20 at the door on a $20 to $50 sliding scale; no partner, experience or booking needed.
 
-## Pages
+## Key pages
+
+- https://miamicontactimprov.com/: Home: what the site is and where to start.
+- https://miamicontactimprov.com/what-is-contact-improvisation: What Contact Improvisation is, in plain terms.
+- https://miamicontactimprov.com/guide/: The beginner's guide to Contact Improvisation, chapter by chapter.
+- https://miamicontactimprov.com/your-first-jam: What happens at a first jam and how to prepare.
+- https://miamicontactimprov.com/safety-and-consent: How consent works in CI: any dancer may decline, pause or leave at any point.
+- https://miamicontactimprov.com/history: The form's history, from Steve Paxton in 1972.
+- https://miamicontactimprov.com/friday-jam: The weekly class and open jam at Inner Motion Dance Studio, Hallandale Beach.
+- https://miamicontactimprov.com/miami: The Miami-Dade and Broward scene and how practice is organised.
+- https://miamicontactimprov.com/directory: Organisers and global CI resources.
+- https://miamicontactimprov.com/faq: Short answers to common newcomer questions.
+- https://miamicontactimprov.com/contact: How to reach the site.
+
+## All pages
 
 - https://miamicontactimprov.com/  (en)
 - https://miamicontactimprov.com/start  (en)
@@ -54,6 +68,7 @@ The library pages are published in both English and Spanish; the Events, Contact
 - https://miamicontactimprov.com/blog/floor-to-standing-dancing-through-levels  (en)
 - https://miamicontactimprov.com/blog/the-small-dance-standing-still  (en)
 - https://miamicontactimprov.com/blog/solo-practice-between-jams  (en)
+- https://miamicontactimprov.com/contact-improv-miami-alternatives  (en)
 - https://miamicontactimprov.com/blog/five-things-before-your-first-jam  (en)
 - https://miamicontactimprov.com/blog/weight-sharing-explained  (en)
 - https://miamicontactimprov.com/blog/how-to-fall-without-getting-hurt  (en)

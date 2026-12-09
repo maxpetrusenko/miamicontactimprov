@@ -455,6 +455,25 @@ LOCALE_NOTE = (
 )
 
 
+KEY_PAGES = [
+    ("/", "Home: what the site is and where to start."),
+    ("/what-is-contact-improvisation", "What Contact Improvisation is, in plain terms."),
+    ("/guide/", "The beginner's guide to Contact Improvisation, chapter by chapter."),
+    ("/your-first-jam", "What happens at a first jam and how to prepare."),
+    ("/safety-and-consent", "How consent works in CI: any dancer may decline, pause or leave at any point."),
+    ("/history", "The form's history, from Steve Paxton in 1972."),
+    ("/friday-jam", "The weekly class and open jam at Inner Motion Dance Studio, Hallandale Beach."),
+    ("/miami", "The Miami-Dade and Broward scene and how practice is organised."),
+    ("/directory", "Organisers and global CI resources."),
+    ("/faq", "Short answers to common newcomer questions."),
+    ("/contact", "How to reach the site."),
+]
+
+
+def _key_pages(site):
+    return "\n".join(f"- {site}{r}: {d}" for r, d in KEY_PAGES)
+
+
 def _page_index(site):
     lines = []
     for row in rows():
@@ -479,7 +498,11 @@ def llms_txt(site):
 
 {facts}
 
-## Pages
+## Key pages
+
+{_key_pages(site)}
+
+## All pages
 
 {_page_index(site)}
 
