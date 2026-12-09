@@ -23,6 +23,15 @@ import meta_ads_graph as api  # noqa: E402
 
 BANK = ROOT / "docs" / "ads" / "messages.yaml"
 
+
+def setUpModule():
+    """The posters are gitignored build output: render them if a fresh checkout lacks them."""
+    rows, missing = meta_ads.targets(message_bank.load(BANK))
+    if missing:
+        import subprocess
+        subprocess.run([sys.executable, str(ROOT / "tools" / "ad_statics.py")], check=True,
+                       stdout=subprocess.DEVNULL)
+
 SMALL = """\
 # a bank with one family and two messages, indented like the real one
 landing: https://miamicontactimprov.com/start
