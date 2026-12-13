@@ -86,6 +86,7 @@ def membership():
   <div class="wrap">
     <p class="eyebrow">Membership</p>
     <h1>Come every Friday.</h1>
+    {answer("A Miami Contact Improv membership covers the Friday class at Inner Motion Dance Studio in Hallandale Beach, 7 to 9 PM. Monthly is $40 for four classes; yearly is $260 for a class every week. Pick a plan below and check out on Stripe. Cancel any time from your confirmation email.", "Short answer")}
     <p class="lede">Two ways to make the Friday class a habit. Both check out through a Stripe-hosted page, and you can cancel any time from a link in your confirmation email.</p>
   </div>
 </section>
