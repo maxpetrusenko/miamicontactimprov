@@ -8,7 +8,7 @@
 <link rel="canonical" href="https://miamicontactimprov.com/membership">
 <link rel="alternate" hreflang="en" href="https://miamicontactimprov.com/membership">
 <link rel="alternate" hreflang="x-default" href="https://miamicontactimprov.com/membership">
-<meta name="seo-variants" content="h005=s;h021=s;h003=c;h013=c;h014=c;h015=c;h022=c;h001=c">
+<meta name="seo-variants" content="h005=s;h021=s;h003=c;h013=c;h014=c;h015=c;h022=c;h001=c;h008=s">
 <meta name="theme-color" content="#F3EDE1">
 <meta name="color-scheme" content="light">
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
@@ -21,7 +21,7 @@
 <meta property="og:title" content="Membership | Miami Contact Improv Friday Class">
 <meta property="og:description" content="Join the Friday Contact Improv class: $40 a month for 4 classes or $260 a year for a class every week.">
 <meta property="og:url" content="https://miamicontactimprov.com/membership">
-<meta property="og:image" content="https://miamicontactimprov.com/assets/og.png?v=01ea9b2b">
+<meta property="og:image" content="https://miamicontactimprov.com/assets/og.png?v=11f7196b">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Two hands reaching toward each other against a pink sunset sky">
@@ -30,7 +30,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Membership | Miami Contact Improv Friday Class">
 <meta name="twitter:description" content="Join the Friday Contact Improv class: $40 a month for 4 classes or $260 a year for a class every week.">
-<meta name="twitter:image" content="https://miamicontactimprov.com/assets/og.png?v=01ea9b2b">
+<meta name="twitter:image" content="https://miamicontactimprov.com/assets/og.png?v=11f7196b">
 <link rel="icon" href="/assets/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="icon" href="/assets/favicon-96.png" sizes="96x96" type="image/png">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
@@ -280,6 +280,7 @@
   <div class="wrap">
     <p class="eyebrow">Membership</p>
     <h1>Come every Friday.</h1>
+    <div class="answer"><div class="label">Short answer</div><p>A Miami Contact Improv membership covers the Friday class at Inner Motion Dance Studio in Hallandale Beach, 7 to 9 PM. Monthly is $40 for four classes; yearly is $260 for a class every week. Pick a plan below and check out on Stripe. Cancel any time from your confirmation email.</p></div>
     <p class="lede">Two ways to make the Friday class a habit. Both check out through a Stripe-hosted page, and you can cancel any time from a link in your confirmation email.</p>
   </div>
 </section>
@@ -943,7 +944,8 @@
     capture('newsletter_popup_closed');
     try { if (lastFocus && lastFocus.focus) lastFocus.focus(); else document.body.focus(); } catch (e) {}
   }
-  if (modal) {
+  var suppressed = document.body.hasAttribute('data-no-popup');
+  if (modal && !suppressed) {
     var closeBtn = modal.querySelector('.mci-popup-close');
     if (closeBtn) closeBtn.addEventListener('click', closeModal);
     modal.addEventListener('click', function (e) { if (e.target === modal) closeModal(); });
