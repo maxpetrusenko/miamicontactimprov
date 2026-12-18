@@ -81,9 +81,9 @@ ARTICLES = [
     (
         "blog-levels",
         "/blog/floor-to-standing-dancing-through-levels",
-        "Floor to Standing: Dancing Through Levels in Contact Improv",
-        "Floor to standing: dancing through levels",
-        "Contact improv moves between the floor, a middle level and standing. Why the floor comes first, how dancers travel between levels, and what changes at each height.",
+        "Contact Improv for Tall People: Floor to Standing, Through Levels",
+        "Floor to standing: improvising through levels, tall or not",
+        "How to improvise in contact improv when you are tall: use the floor, the middle level and standing, and travel between them. Why a low centre helps every height.",
         5,
         """
 <p>Watch a jam for ten minutes and you will see bodies at every height: two people rolling across the floor, a pair crouched low and folding over each other, a dancer briefly resting across someone's shoulders. That range is not decoration. Moving between levels, from the floor to standing and back, is one of the foundations of Contact Improvisation, and it is where a lot of the form's ease comes from.</p>
@@ -95,8 +95,10 @@ ARTICLES = [
 <p>The interesting part is not any single height but the journey between them. Rising from the floor by spiralling up through the hips rather than pushing up with the arms. Coming down from standing by folding and rolling rather than dropping. Using a partner's back as a temporary floor on the way up, and letting them become the floor on your way down. When these transitions are smooth, the dance never has to stop and restart; it just changes altitude.</p>
 <h2>What changes at each height</h2>
 <p>On the floor, you have the most contact and the least momentum, so the dance is about listening and slow weight. At the middle level, you have stability and leverage, so the dance is about sharing weight and small lifts. Standing, you have speed and space, so the dance is about momentum and catching it. None of these is more advanced than the others. A good dance usually visits all three.</p>
+<h2>If you are tall</h2>
+<p>Tall dancers often ask how to improvise without towering over a partner or having a long way to fall. The answer is the same levels work. The distance you fall is the distance from your centre of gravity to the ground, so staying in the middle level shortens it, whatever your height (see <a href="/blog/how-to-fall-without-getting-hurt">how to fall without getting hurt</a>). A low centre also puts your hips near a partner's hips, where weight is easiest to share, so a tall dancer and a short one can meet there. Spend more of the dance kneeling, crouching and on the floor, and treat standing as one level among three rather than the default. Rising by spiralling up through the hips, not pushing with the arms, helps a long frame move smoothly. You can practise all of this alone first with the <a href="/blog/solo-practice-between-jams">solo exercises between jams</a>.</p>
 <h2>Try it this week</h2>
-<p>Next time you dance, notice which level you default to and spend five minutes deliberately somewhere else. If you always stand, stay low. If you always end up on the floor, practise the way up. The tools for both are in the <a href="/glossary">glossary</a>, falling safely between levels is covered in <a href="/blog/how-to-fall-without-getting-hurt">how to fall without getting hurt</a>, and the room to practise it in is the <a href="/friday-jam">Friday jam</a>.</p>
+<p>Next time you dance, notice which level you default to and spend five minutes deliberately somewhere else. If you always stand, stay low. If you always end up on the floor, practise the way up. The tools for both are in the <a href="/glossary">glossary</a>, falling safely between levels is covered in <a href="/blog/how-to-fall-without-getting-hurt">how to fall without getting hurt</a>, and the room to practise it in is the <a href="/friday-jam">Friday jam</a>. New to the form? Start with the <a href="/guide">beginner guide</a>, and for where it came from see the <a href="/history">history of contact improvisation</a>.</p>
 """,
     ),
     (
