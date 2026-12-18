@@ -81,7 +81,7 @@ ARTICLES = [
     (
         "blog-levels",
         "/blog/floor-to-standing-dancing-through-levels",
-        "Contact Improv for Tall People: Floor to Standing, Through Levels",
+        "Contact Improv for Tall People: Floor to Standing Levels",
         "Floor to standing: improvising through levels, tall or not",
         "How to improvise in contact improv when you are tall: use the floor, the middle level and standing, and travel between them. Why a low centre helps every height.",
         5,
