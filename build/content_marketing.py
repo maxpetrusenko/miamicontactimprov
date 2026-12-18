@@ -147,7 +147,7 @@ def home():
       </a>
       <p class="eyebrow-l">Every Friday &middot; 7&ndash;9 PM &middot; Hallandale Beach</p>
     </div>
-    <h1 class="mci-h"><span class="rise" style="--d:.3s">MOVE.</span><span class="rise" style="--d:.42s">LISTEN.</span><span class="rise accent" style="--d:.54s">IMPROVISE.</span></h1>
+    <h1 class="mci-h"><span class="sr-only">Contact improv in Miami: </span><span class="rise" style="--d:.3s">MOVE.</span><span class="rise" style="--d:.42s">LISTEN.</span><span class="rise accent" style="--d:.54s">IMPROVISE.</span></h1>
     <p class="lede rise" style="--d:.72s">A weekly contact improv class and open jam in Miami &mdash; where dance meets touch, trust, and play. No experience needed, just a curious body.</p>
     <div class="btn-row rise" style="--d:.88s">
       {buy_button("class", "Buy ticket &ndash; $20, $30 after 3pm on Friday", "home-hero")}
@@ -191,6 +191,13 @@ def home():
   </div>
 </div>
 
+<div class="mci-block mci-reveal">
+  <p class="mci-eyebrow">Contact improv, answered</p>
+  <h2 class="mci-h">CONTACT IMPROV IN MIAMI: WHAT TO EXPECT.</h2>
+  <p class="body">New to improv in the dance sense? Contact improv has no script and no set steps. Two people stay in touch through a point of contact, share weight, and decide the next move together. Anyone can say no at any moment. The Friday session starts with a guided class, then opens into a jam where you can dance, rest or just watch.</p>
+  <p class="body">Want more before you come? Read <a href="/what-is-contact-improvisation">what contact improvisation is</a>, <a href="/history">where it came from</a>, the <a href="/guide">beginner guide</a>, or try <a href="/blog/solo-practice-between-jams">solo practice between jams</a>.</p>
+</div>
+
 <div class="mci-photos mci-reveal">
   <div class="mci-tile"><img src="{IMG}/p1.jpg" alt="Two dancers in a supported lean, motion-blurred black and white" loading="lazy"><span class="chip">FRIDAY JAM</span></div>
   <div class="mci-tile"><img src="{IMG}/p4.jpg" alt="A dancer mid-turn, shirt open, long-exposure black and white" loading="lazy"><span class="chip">CLASS</span></div>
@@ -230,8 +237,8 @@ def home():
         listings.friday_jam_event(),
     )
     return page(
-        "Contact Improvisation Miami | Weekly Jam & Class",
-        "A weekly contact improv jam in Miami where dance meets touch, trust and play. Class then open jam every Friday, 7 to 9 PM, at Inner Motion Dance Studio. No experience needed.",
+        "Contact Improv Miami | Weekly Class & Open Jam",
+        "Contact improv in Miami: a weekly class and open jam where dance meets touch, trust and play. Fridays, 7 to 9 PM, at Inner Motion Dance Studio. No experience needed.",
         "/",
         body,
         jsonld=jsonld,
